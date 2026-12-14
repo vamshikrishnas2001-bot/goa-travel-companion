@@ -8,7 +8,7 @@ A personal mobile-first travel planning website. The user wants AI to research e
 Live website: https://vamshikrishnas2001-bot.github.io/goa-travel-companion/
 Repository: https://github.com/vamshikrishnas2001-bot/goa-travel-companion
 
-## Start here for every AI-assisted trip
+## Canonical example guide\nThe user supplied `Goa_Discovery_Catalogue_Interactive.pdf` as the reference example for future destination guides. It is a browsing catalogue, not a fixed itinerary. Follow its structural strengths: cover and trip context, how-to-use, explicit editorial popularity legend, numbered categories/counts, separate Must-Visit shortlist, category lists with locality and popularity, practical cautions, checklist, Maps search appendix, trip planner and expense tracker. Read `GOA_PDF_REFERENCE_EXAMPLE.md`. Do not copy Goa facts/categories to other destinations. The original PDF is an uploaded conversation source; if not present in a future AI session, ask the user to attach it again.\n\n## Start here for every AI-assisted trip
 1. Read `AI_START_HERE.md`, `DESTINATION_WORKFLOW.md`, and `destination-schema.json`.
 2. Inspect current code and docs; code is authoritative if documentation is stale.
 3. Ask the user where they are travelling, then gather dates, duration, group size, origin, transport, budget and preferences.
