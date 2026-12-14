@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Goa Friends Live Tracker",
+    "slug": "goa-friends-live-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Your location is shared with your Goa trip group only after you start sharing.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Background location keeps your opted-in position updated for your Goa trip group while your phone is locked.",
+        "NSLocationAlwaysUsageDescription": "Background location keeps your opted-in position updated for your Goa trip group while your phone is locked.",
+        "UIBackgroundModes": ["location"]
+      }
+    },
+    "android": {
+      "package": "com.vamshi.goafriendstracker",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Goa Friends Live Tracker to show your location to your trip group when you choose to share.",
+          "locationAlwaysAndWhenInUsePermission": "Allow background location so your opted-in trip location continues updating while the phone is locked.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "androidForegroundServiceNotificationTitle": "Goa group location sharing is on",
+          "androidForegroundServiceNotificationBody": "Your location is being shared with your Goa trip group. Tap the app to stop sharing."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": { "projectId": "REPLACE_WITH_EAS_PROJECT_ID" }
+    }
+  }
+}
