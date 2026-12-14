@@ -1,5 +1,5 @@
-const CACHE="goa-travel-v5";
-const ASSETS=["./","./index.html","./manifest.webmanifest"];
+const CACHE="goa-travel-v6";
+const ASSETS=["./","./index.html","./manifest.webmanifest","./goa-icon.svg"];
 
 self.addEventListener("install",event=>{
   event.waitUntil(
