@@ -1,4 +1,4 @@
-const CACHE="goa-travel-v11";
+const CACHE="goa-travel-v12";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./goa-icon.svg"];
 
 self.addEventListener("install",event=>{
