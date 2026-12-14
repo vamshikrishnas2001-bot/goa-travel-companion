@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "description": "AI-curated destination profile for the personal Travel Companion app. Keep research provenance and operational details separate from compact Explore cards.",
+  "destination": {
+    "id": "lowercase-kebab-case",
+    "name": "Destination name",
+    "country": "Country",
+    "region": "State/province/region",
+    "base_areas": ["Area or town"],
+    "center": { "latitude": null, "longitude": null },
+    "travel_dates": { "start": null, "end": null },
+    "traveller_count": null,
+    "transport_mode": null,
+    "budget": { "amount": null, "currency": null, "basis": "total-or-per-person" },
+    "summary": "Short destination overview",
+    "season_notes": ["Season-specific planning note"]
+  },
+  "explore_categories": [
+    {
+      "id": "category-id",
+      "name": "Category label",
+      "description": "What belongs in this category",
+      "places": [
+        {
+          "id": "stable-unique-place-id",
+          "name": "Place name",
+          "location": "Specific neighbourhood/town/area",
+          "category": "Category label",
+          "subcategory": "Optional subcategory",
+          "editorial_priority": null,
+          "provider_rating": null,
+          "why_visit": "Evidence-based reason to visit",
+          "best_for": ["nature", "history"],
+          "visit_duration_minutes": null,
+          "best_time": "Optional",
+          "opening_hours": { "value": null, "status": "unverified", "source_url": null },
+          "entry_fee": { "value": null, "currency": null, "status": "unverified", "source_url": null },
+          "booking_required": null,
+          "access_and_parking": "Practical access notes",
+          "seasonal_or_safety_notes": ["Caveat"],
+          "map_search_query": "Place name, area, destination",
+          "sources": [
+            { "title": "Source title", "url": "https://example.com", "source_type": "official|operator|editorial|community", "checked_at": "YYYY-MM-DD", "supports": "Claim supported" }
+          ],
+          "confidence": "high|medium|low"
+        }
+      ]
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "unique-id",
+      "name": "Restaurant name",
+      "area": "Neighbourhood",
+      "cuisine": ["Local cuisine"],
+      "specialties": ["Dish"],
+      "price_range": { "min": null, "max": null, "currency": null, "basis": "per-person", "verified": false },
+      "dietary_notes": ["Optional"],
+      "address": null,
+      "phone": null,
+      "booking_url": null,
+      "map_search_query": null,
+      "sources": [],
+      "checked_at": null
+    }
+  ],
+  "accommodations": [
+    {
+      "id": "unique-id",
+      "name": "Property name",
+      "type": "hotel|resort|villa|hostel|homestay|camp|other",
+      "area": "Neighbourhood",
+      "guest_capacity": null,
+      "price_range": { "min": null, "max": null, "currency": null, "basis": "per-night", "verified": false },
+      "amenities": [],
+      "address": null,
+      "phone": null,
+      "booking_url": null,
+      "availability": { "status": "not-checked", "checked_for_dates": null, "source_url": null },
+      "sources": [],
+      "checked_at": null
+    }
+  ],
+  "activities": [
+    {
+      "id": "unique-id",
+      "name": "Activity",
+      "area": "Area",
+      "seasonality": "Year-round or seasonal details",
+      "duration_minutes": null,
+      "price_range": { "min": null, "max": null, "currency": null, "verified": false },
+      "operator": null,
+      "booking_url": null,
+      "safety_and_permit_notes": [],
+      "sources": [],
+      "checked_at": null
+    }
+  ],
+  "route_stops": [
+    {
+      "id": "unique-id",
+      "name": "Stop name",
+      "type": "fuel|food|tea-coffee|toilet|pharmacy|hospital|mechanic|parking|rest",
+      "address_or_area": "Specific location",
+      "route_context": "Which road/leg it serves",
+      "verified_details": [],
+      "map_search_query": "Search query",
+      "sources": [],
+      "checked_at": null
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "date": null,
+      "area_cluster": "Geographic cluster",
+      "morning": [],
+      "afternoon": [],
+      "evening": [],
+      "meal_suggestions": [],
+      "estimated_transit_notes": [],
+      "booking_tasks": [],
+      "bad_weather_alternative": []
+    }
+  ],
+  "practical_info": {
+    "weather_source": null,
+    "local_transport": [],
+    "emergency_contacts": [],
+    "local_rules_and_safety": [],
+    "currency_notes": [],
+    "connectivity_notes": [],
+    "sources": []
+  },
+  "research_metadata": {
+    "researched_at": "YYYY-MM-DD",
+    "researcher_notes": [],
+    "unverified_items": [],
+    "source_list": []
+  }
+}
