@@ -3,7 +3,7 @@
 ## Purpose
 Create a high-quality destination experience for the user's personal travel app. AI performs research and curates the destination profile; the website presents and manages the trip. Do not treat a geocoding result or raw OpenStreetMap query as equivalent to researched travel recommendations.
 
-## 1. Intake
+## Reference example: Goa Discovery Catalogue\nUse the user-supplied `Goa_Discovery_Catalogue_Interactive.pdf` as the canonical structure/depth example. Read `GOA_PDF_REFERENCE_EXAMPLE.md` for its 26-page organisation: cover/trip context, how-to-use, popularity legend, numbered categories with counts, separate Must-Visit shortlist, category lists with locality and editorial popularity, practical cautions, checklist, map-search index, trip planner and expense tracker. It is a browsing catalogue, not a fixed itinerary. Adapt the taxonomy to the new destination; never copy Goa facts or categories blindly. If the PDF itself is unavailable in a later session, ask the user to attach it again.\n\n## 1. Intake
 Ask for destination first. Then collect:
 - Destination and preferred base/areas
 - Travel dates and duration
