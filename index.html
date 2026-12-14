@@ -9,11 +9,42 @@
 </style></head><body>
 <header class="hero"><div class="top"><span>🌴 GOA • TRAVEL COMPANION</span><span class="pill">24–27 DEC 2026 · 6 FRIENDS · ROAD TRIP</span></div><h1>Find your kind of Goa.</h1><p>Your group's pocket guide for beaches, heritage, food, nature and quick road stops. Save places, plan days and split shared costs.</p></header>
 <main class="wrap"><div class="stats"><div class="stat"><b id="totalPlaces">0</b><span>Places in guide</span></div><div class="stat"><b>6</b><span>Friends travelling</span></div><div class="stat"><b id="savedCount">0</b><span>Saved on this device</span></div><div class="stat"><b id="visitedCount">0</b><span>Visited</span></div></div>
-<nav><button class="tab active" data-id="explore">Explore</button><button class="tab" data-id="must">Must visit</button><button class="tab" data-id="saved">Saved</button><button class="tab" data-id="quick">Quick stops</button><button class="tab" data-id="planner">Trip planner</button></nav>
+<nav><button class="tab active" data-id="explore">Explore</button><button class="tab" data-id="must">Must visit</button><button class="tab" data-id="saved">Saved</button><button class="tab" data-id="quick">Quick stops</button><button class="tab" data-id="fuel">⛽ Fuel cost</button><button class="tab" data-id="planner">Trip planner</button></nav>
 <section id="explore" class="panel active"><div class="head"><h2>Explore Goa</h2><p class="muted">Search and filter the guide. Check maps before setting out.</p></div><div class="tools"><input id="q" class="field search" placeholder="Search beaches, forts, towns, food…" /><select id="cat" class="field"><option value="">All categories</option></select><select id="region" class="field"><option value="">All regions</option><option>North Goa</option><option>Central Goa</option><option>South Goa</option></select></div><div id="places" class="grid"></div></section>
 <section id="must" class="panel"><div class="head"><h2>Must-visit shortlist</h2></div><div id="mustGrid" class="grid"></div></section>
 <section id="saved" class="panel"><div class="head"><h2>Your saved places</h2></div><div id="savedGrid" class="grid"></div></section>
 <section id="quick" class="panel"><div class="head"><h2>Quick road stops</h2><p class="muted">Search around your current location or a town on your route.</p></div><div class="card"><div class="tools"><input id="near" class="field search" placeholder="Town, beach or current location (optional)"><button class="btn primary" id="gps">Use my location</button></div><div id="quickBtns" class="tools"></div><p class="muted" id="gpsStatus">GPS is optional. Choose a service to open Google Maps.</p></div><div class="note">Google Maps provides the nearby search results. Confirm the exact pin, opening hours and recent reviews before driving.</div></section>
+<section id="fuel" class="panel">
+<div class="head"><h2>⛽ Trip fuel cost</h2><p class="muted">Estimate fuel required and split the fuel bill among your group.</p></div>
+<div class="card">
+<h3>📍 Route details</h3>
+<div class="formgrid" style="margin-top:10px">
+<label>From<input id="fuelFrom" class="field" placeholder="Bengaluru"></label>
+<label>To<input id="fuelTo" class="field" placeholder="Goa"></label>
+<label class="wide">One-way distance<input id="fuelDistance" class="field" type="number" min="0" step="0.1" placeholder="Enter distance in km"></label>
+</div>
+<label class="row" style="margin-top:10px"><span>🔄 Include return journey (double distance)</span><input id="fuelReturn" type="checkbox"></label>
+</div>
+<div class="card">
+<h3>🚘 Vehicle & fuel</h3>
+<div class="formgrid" style="margin-top:10px">
+<label>Vehicle mileage<input id="fuelMileage" class="field" type="number" min="0" step="0.1" placeholder="e.g. 15 km/L"></label>
+<label>Fuel type<select id="fuelType" class="field"><option>Petrol</option><option>Diesel</option><option>CNG</option></select></label>
+<label class="wide">Fuel price per litre / kg (₹)<input id="fuelRate" class="field" type="number" min="0" step="0.01" placeholder="Enter current fuel price"></label>
+<label>People sharing<input id="fuelPeople" class="field" type="number" min="1" max="50" step="1" value="6"></label>
+</div>
+<p class="muted" style="margin-top:8px">Enter the distance from your route planner and the current pump price. This is an estimate, not live fuel pricing.</p>
+</div>
+<div class="card" id="fuelResult" style="display:none">
+<h3>💰 Fuel estimate</h3>
+<div class="note"><div class="muted">TOTAL ESTIMATED FUEL COST</div><div style="font-size:30px;font-weight:800;color:var(--g)" id="fuelTotal">₹0</div><div class="muted" id="fuelRouteLabel"></div></div>
+<div class="row"><span>Total distance</span><b id="fuelTotalDistance">—</b></div>
+<div class="row"><span>Fuel required</span><b id="fuelLitres">—</b></div>
+<div class="row"><span>Fuel price</span><b id="fuelRateLabel">—</b></div>
+<div class="row"><span>Cost per person</span><b id="fuelPerPerson">—</b></div>
+</div>
+<div class="note">Tip: Use Google Maps to check the driving distance for your exact route, then enter that figure here. Actual fuel use changes with traffic, AC, terrain and driving style.</div>
+</section>
 <section id="planner" class="panel"><div class="head"><h2>Trip planner</h2><p class="muted">Planner data is stored in this browser only; it does not sync between friends.</p></div><div class="card"><h3>Day-by-day plan</h3><div class="formgrid"><label>Day 1 · Dec 25<input id="d1" class="field" placeholder="Places, route, meals"></label><label>Day 2 · Dec 26<input id="d2" class="field" placeholder="Places and activities"></label><label>Day 3 · Dec 27<input id="d3" class="field" placeholder="Return route and stops"></label><label>Stay details<input id="stay" class="field" placeholder="Property, phone, booking details"></label><label class="wide">Group notes<textarea id="notes" class="field" rows="3"></textarea></label></div><button class="btn primary" id="savePlan">Save plan</button><span id="saveMsg" class="muted"></span></div><div class="card" style="margin-top:12px"><h3>Packing checklist</h3><div id="packing"></div></div><div class="card" style="margin-top:12px"><h3>Group expense splitter · 6 people</h3><div class="tools"><input id="expenseName" class="field search" placeholder="Expense (fuel, food, stay)"><input id="expenseAmt" class="field" type="number" min="0" placeholder="Amount ₹"><button class="btn primary" id="addExpense">Add</button></div><div id="expenses"></div><div class="note">Total: <b id="grandTotal">₹0</b> · Per person: <b id="share">₹0</b></div></div></section>
 <footer>Goa Travel Companion · Built for the December 2026 road trip. Saved items and planner details stay in this browser. External map searches and opening information may change.</footer></main>
 <script>
@@ -30,6 +61,22 @@ function toggleSaved(k){saved=saved.includes(k)?saved.filter(x=>x!==k):[...saved
 function quick(q){let loc=$("near").value.trim();window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+(loc?" near "+loc:" near me")),"_blank","noopener")}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.id));if(b.dataset.id==="saved")render()});
 $("q").oninput=render;$("cat").onchange=render;$("region").onchange=render;
+function calcFuelCost(){
+ const dist=Number($("fuelDistance").value), mileage=Number($("fuelMileage").value), rate=Number($("fuelRate").value), people=Number($("fuelPeople").value), ret=$("fuelReturn").checked;
+ const box=$("fuelResult");
+ if(!(dist>0&&mileage>0&&rate>0&&people>0)){box.style.display="none";return}
+ const totalDistance=dist*(ret?2:1), litres=totalDistance/mileage, total=litres*rate;
+ box.style.display="block";
+ $("fuelTotal").textContent="₹"+total.toLocaleString("en-IN",{maximumFractionDigits:2});
+ $("fuelRouteLabel").textContent=($("fuelFrom").value.trim()||"Start")+" → "+($("fuelTo").value.trim()||"Destination")+(ret?" → return":"");
+ $("fuelTotalDistance").textContent=totalDistance.toLocaleString("en-IN",{maximumFractionDigits:1})+" km";
+ $("fuelLitres").textContent=litres.toLocaleString("en-IN",{maximumFractionDigits:2})+( $("fuelType").value==="CNG"?" kg":" L");
+ $("fuelRateLabel").textContent="₹"+rate.toLocaleString("en-IN",{maximumFractionDigits:2})+" / "+($("fuelType").value==="CNG"?"kg":"L");
+ $("fuelPerPerson").textContent="₹"+(total/people).toLocaleString("en-IN",{maximumFractionDigits:2})+" each ("+people+" people)";
+}
+["fuelFrom","fuelTo","fuelDistance","fuelReturn","fuelMileage","fuelType","fuelRate","fuelPeople"].forEach(id=>$(id).addEventListener("input",calcFuelCost));
+["fuelReturn","fuelType"].forEach(id=>$(id).addEventListener("change",calcFuelCost));
+
 Object.keys(groups).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("cat").append(o)});
 ["Non-veg restaurants","Tea & coffee","Petrol pumps","Hotels & stays","Public washrooms","Restaurants","Juice & snacks","ATMs","Pharmacies","Hospitals","Car mechanics","Supermarkets"].forEach(q=>{let b=document.createElement("button");b.className="chip";b.textContent=q+" ↗";b.onclick=()=>quick(q);$("quickBtns").append(b)});
 $("gps").onclick=()=>{if(!navigator.geolocation){$("gpsStatus").textContent="GPS unavailable; enter a town instead.";return}$("gpsStatus").textContent="Requesting location…";navigator.geolocation.getCurrentPosition(p=>{$("near").value=p.coords.latitude+","+p.coords.longitude;$("gpsStatus").textContent="Location added. Choose a service.";},()=>$("gpsStatus").textContent="Could not get location. Enter a town manually.")};
