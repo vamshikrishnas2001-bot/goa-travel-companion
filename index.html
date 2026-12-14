@@ -94,6 +94,7 @@ $("q").oninput=render;$("cat").onchange=render;$("region").onchange=render;
 // Group expenses and custom trip checklists (persisted in localStorage)
 let friends=get("friends",["Vamshi","Friend 2","Friend 3","Friend 4","Friend 5","Friend 6"]);
 let groupExpenses=get("groupExpenses",[]);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 let personalLists=[];try{personalLists=JSON.parse(localStorage.getItem("goa_personal_checklists")||"[]");if(!Array.isArray(personalLists))personalLists=[]}catch{personalLists=[]}
 let commonChecklist=get("commonChecklist",[]);
 if(!Array.isArray(commonChecklist))commonChecklist=[];
