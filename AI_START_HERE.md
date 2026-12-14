@@ -26,4 +26,4 @@ The website has an **AI trip setup** tab containing a copyable master prompt. Th
 - A shared website link cannot force an AI to start a conversation or grant GitHub write access. The user must paste/use the prompt and authorise repository access.
 - Never claim deployment or browser/device testing succeeded unless verified.
 
-See [DESTINATION_WORKFLOW.md](DESTINATION_WORKFLOW.md) for the full research and implementation workflow.
+See [GOA_PDF_REFERENCE_EXAMPLE.md](GOA_PDF_REFERENCE_EXAMPLE.md) for the reference guide pattern and [DESTINATION_WORKFLOW.md](DESTINATION_WORKFLOW.md) for the full research and implementation workflow.
