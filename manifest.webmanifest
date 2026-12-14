@@ -1,1 +1,26 @@
-{"name":"Goa Travel Companion","short_name":"Goa Trip","start_url":"./","display":"standalone","background_color":"#f5f1e8","theme_color":"#123f35","description":"Goa road trip planner and places guide."}
+{
+  "id": "./",
+  "name": "Goa Travel Companion",
+  "short_name": "Goa Trip",
+  "description": "Goa road trip planner and places guide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f1e8",
+  "theme_color": "#123f35",
+  "icons": [
+    {
+      "src": "./goa-icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./goa-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
